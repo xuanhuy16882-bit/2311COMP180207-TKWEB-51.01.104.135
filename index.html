@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Cá Nhân Của Tôi</title>
+    <style>
+        /* --- Phần CSS để trang trí --- */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Thanh điều hướng (Menu) */
+        header {
+            background-color: #35424a;
+            color: #ffffff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #e8491d 3px solid;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            text-align: center;
+        }
+
+        header li {
+            display: inline;
+            padding: 0 20px;
+        }
+
+        header li a:hover {
+            color: #e8491d;
+            font-weight: bold;
+        }
+
+        /* Các phần nội dung chính */
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 20px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* Trang trí bảng kế hoạch */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #35424a;
+            color: white;
+        }
+
+        /* Trang trí Form liên hệ */
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #e8491d;
+            color: white;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #333;
+        }
+
+        footer {
+            padding: 20px;
+            margin-top: 20px;
+            color: #ffffff;
+            background-color: #35424a;
+            text-align: center;
+        }
+        
+        /* Hiệu ứng cuộn mượt */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="background: none; box-shadow: none; margin-top: 0;">
+            <ul>
+                <li><a href="#trangchu">Trang chủ</a></li>
+                <li><a href="#kehoach">Kế hoạch học tập</a></li>
+                <li><a href="#sothich">Sở thích</a></li>
+                <li><a href="#lienhe">Góp ý</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="trangchu">
+            <h1>Xin chào! Tôi là Nguyễn Hoàng Xuân Huy </h1>
+            <p>Chào mừng bạn đến với website cá nhân của tôi. Đây là nơi tôi chia sẻ về lộ trình học tập, những sở thích cá nhân và kết nối với mọi người.</p>
+            <p>Hiện tại tôi đang tập trung phát triển kỹ năng lập trình Web và Tiếng Anh.</p>
+            
+        </section>
+
+        <section id="kehoach">
+            <h2>📅 Kế hoạch học tập</h2>
+            <p>Dưới đây là thời gian biểu dự kiến cho tuần này của tôi:</p>
+            <table>
+                <tr>
+                    <th>Ngày</th>
+                    <th>Môn học / Hoạt động</th>
+                    <th>Mục tiêu</th>
+                </tr>
+                <tr>
+                    <td>Thứ 2 - Thứ 4 - Thứ 6</td>
+                    <td>Lập trình HTML & CSS</td>
+                    <td>Hoàn thành giao diện Landing Page</td>
+                </tr>
+                <tr>
+                    <td>Thứ 3 - Thứ 5</td>
+                    <td>Tiếng Anh (IELTS)</td>
+                    <td>Luyện kỹ năng Nghe & Đọc</td>
+                </tr>
+                <tr>
+                    <td>Cuối tuần</td>
+                    <td>Dự án cá nhân</td>
+                    <td>Xây dựng blog nhỏ</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="sothich">
+            <h2>🎨 Sở thích cá nhân</h2>
+            <ul>
+                <li><strong>Đọc sách:</strong> Thích đọc sách về phát triển bản thân và công nghệ.</li>
+                <li><strong>Du lịch:</strong> Đam mê khám phá các vùng đất mới, đặc biệt là vùng núi phía Bắc.</li>
+                <li><strong>Chơi thể thao:</strong> Chạy bộ mỗi sáng và đá bóng cuối tuần.</li>
+                <li><strong>Nghe nhạc:</strong> Nhạc Indie và Lo-fi để tập trung làm việc.</li>
+            </ul>
+        </section>
+
+        <section id="lienhe">
+            <h2>📩 Gửi góp ý cho tôi</h2>
+            <p>Nếu bạn có câu hỏi hoặc muốn đóng góp ý kiến, hãy điền vào mẫu dưới đây:</p>
+            
+            <form action="#" method="post">
+                <label for="fname">Họ và Tên</label>
+                <input type="text" id="fname" name="firstname" placeholder="Nhập tên của bạn...">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Nhập email của bạn...">
+
+                <label for="message">Nội dung góp ý</label>
+                <textarea id="message" name="message" placeholder="Viết nội dung tại đây..." style="height:200px"></textarea>
+
+                <input type="submit" value="Gửi đi">
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>Bản quyền © 2025 - Website của Nguyễn Hoàng Xuân Huy</p>
+    </footer>
+
+</body>
+</html>
