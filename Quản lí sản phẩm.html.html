@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản Lý Sản Phẩm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fc;
+        color: #333;
+    }
+    .wrapper {
+        width: 95%;
+        max-width: 1000px;
+        margin: 30px auto;
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px 30px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+        margin: 10px 0 15px;
+        color: #11468f;
+    }
+
+    /* Form add */
+    .form-section {
+        background: #eef2f7;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .form-section h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+    }
+    .form-group {
+        margin-bottom: 12px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #bbb;
+        font-size: 14px;
+    }
+    button {
+        padding: 10px 16px;
+        background: #11468f;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    button:hover {
+        background: #0d386f;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px 6px;
+        text-align: center;
+    }
+    th {
+        background: #dbe2ef;
+    }
+    td img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+    .actions button {
+        background: #ffa500;
+        margin: 0 4px;
+        font-size: 12px;
+    }
+    .actions button.delete {
+        background: #e74c3c;
+    }
+    .actions button:hover {
+        opacity: 0.9;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal {
+        background: #fff;
+        padding: 18px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 420px;
+    }
+    .modal h3 {
+        margin-top: 0;
+    }
+    .modal button {
+        margin-top: 8px;
+        width: 45%;
+    }
+    .modal .confirm {
+        background: #e74c3c;
+    }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<h1>Quản Lý Sản Phẩm</h1>
+
+<div class="form-section">
+    <h2>Thêm sản phẩm mới</h2>
+    <div class="form-group"><label>Tên sản phẩm</label>
+        <input type="text" id="addName">
+    </div>
+    <div class="form-group"><label>Giá</label>
+        <input type="number" id="addPrice">
+    </div>
+    <div class="form-group"><label>Danh mục</label>
+        <select id="addCategory">
+            <option value="Điện tử">Điện tử</option>
+            <option value="Điện thoại">Điện thoại</option>
+            <option value="Phụ kiện">Phụ kiện</option>
+        </select>
+    </div>
+    <div class="form-group"><label>Link ảnh</label>
+        <input type="text" id="addImage" placeholder="https://...">
+    </div>
+    <button onclick="addProduct()">Thêm sản phẩm</button>
+</div>
+
+<div>
+    <strong>Tổng: <span id="total">0</span></strong>
+    <table>
+        <thead><tr>
+            <th>#</th><th>Ảnh</th><th>Tên</th><th>Giá</th><th>Danh mục</th><th>Hành động</th>
+        </tr></thead>
+        <tbody id="productList"></tbody>
+    </table>
+</div>
+
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-backdrop" id="editModal">
+    <div class="modal">
+        <h3>Chỉnh sửa sản phẩm</h3>
+        <div class="form-group"><label>Tên</label><input id="editName"></div>
+        <div class="form-group"><label>Giá</label><input id="editPrice"></div>
+        <div class="form-group"><label>Danh mục</label><select id="editCategory">
+            <option>Điện tử</option><option>Điện thoại</option><option>Phụ kiện</option>
+        </select></div>
+        <div class="form-group"><label>Ảnh</label><input id="editImage"></div>
+        <button onclick="saveEdit()">Lưu thay đổi</button>
+        <button onclick="closeEdit()">Hủy</button>
+    </div>
+</div>
+
+<script>
+let products = [];
+let currentEdit = -1;
+
+function renderList() {
+    const tbody = document.getElementById("productList");
+    tbody.innerHTML = "";
+    products.forEach((p,i) => {
+        tbody.innerHTML += `<tr>
+            <td>${i+1}</td>
+            <td><img src="${p.image||'https://via.placeholder.com/50'}"></td>
+            <td>${p.name}</td>
+            <td>${p.price.toLocaleString()}</td>
+            <td>${p.category}</td>
+            <td class="actions">
+                <button onclick="openEdit(${i})">Sửa</button>
+                <button class="delete" onclick="confirmDelete(${i})">Xóa</button>
+            </td>
+        </tr>`;
+    });
+    document.getElementById("total").innerText = products.length;
+}
+
+function addProduct() {
+    const name = document.getElementById("addName").value;
+    const price = Number(document.getElementById("addPrice").value);
+    const category = document.getElementById("addCategory").value;
+    const image = document.getElementById("addImage").value;
+    products.push({name, price, category, image});
+    renderList();
+}
+
+function openEdit(i) {
+    currentEdit = i;
+    document.getElementById("editName").value = products[i].name;
+    document.getElementById("editPrice").value = products[i].price;
+    document.getElementById("editCategory").value = products[i].category;
+    document.getElementById("editImage").value = products[i].image;
+    document.getElementById("editModal").style.display = "flex";
+}
+
+function saveEdit() {
+    const p = products[currentEdit];
+    p.name = document.getElementById("editName").value;
+    p.price = Number(document.getElementById("editPrice").value);
+    p.category = document.getElementById("editCategory").value;
+    p.image = document.getElementById("editImage").value;
+    renderList();
+    closeEdit();
+}
+
+function closeEdit() {
+    document.getElementById("editModal").style.display = "none";
+}
+
+function confirmDelete(i) {
+    if (confirm("Bạn có chắc chắn muốn xóa không?")) {
+        products.splice(i,1);
+        renderList();
+    }
+}
+</script>
+
+</body>
+</html>
